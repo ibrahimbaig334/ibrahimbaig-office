@@ -1,0 +1,28 @@
+{
+  "name": "Ibrahim Baig Office Light",
+  "id": "theme-ibrahim-baig-office-light",
+  "type": "light",
+  "colors": {
+    "toolbar-header-document": "#185ABD",
+    "toolbar-header-spreadsheet": "#107C41",
+    "toolbar-header-presentation": "#C43E1C",
+    "toolbar-header-pdf": "#A62930",
+    "text-toolbar-header-on-background-document": "#FFFFFF",
+    "text-toolbar-header-on-background-spreadsheet": "#FFFFFF",
+    "text-toolbar-header-on-background-presentation": "#FFFFFF",
+    "text-toolbar-header-on-background-pdf": "#FFFFFF",
+    "background-toolbar": "#F9FAFC",
+    "background-toolbar-additional": "#FFFFFF",
+    "background-tab-underline": "#FFFFFF",
+    "background-normal": "#FFFFFF",
+    "background-popup": "#FFFFFF",
+    "text-normal": "#222833",
+    "text-secondary": "#515A65",
+    "border-color-shading": "rgba(30,45,70,0.14)",
+    "border-toolbar": "#DDE2EB",
+    "canvas-content-background": "#F1F3F6",
+    "highlight-button-hover": "#E1E8F1",
+    "highlight-button-pressed": "#C8DAF2",
+    "highlight-toolbar-tab-underline": "#FFFFFF"
+  }
+}

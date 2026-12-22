@@ -1,0 +1,54 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build, test and package
+        run: |
+          .\build.ps1 -Test -Installer
+          $version = (Get-Item 'Suite\Ibrahim Baig Office.exe').VersionInfo.FileVersion
+          if ("v$(([version]$version).ToString(3))" -ne $env:GITHUB_REF_NAME) {
+            throw 'The version tag must match the launcher version.'
+          }
+
+      - name: Test installation and removal on the runner
+        run: |
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\Ibrahim Baig Office'
+          if (Test-Path -LiteralPath $dir) { throw 'Unexpected existing installation' }
+          Copy-Item .build\editors.zip dist\DesktopEditors_x64.zip
+          $options = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
+          $setup = Start-Process -FilePath 'dist\Ibrahim-Baig-Office-Setup-x64.exe' -ArgumentList $options -WindowStyle Hidden -PassThru -Wait
+          if ($setup.ExitCode) { throw "Setup failed with code $($setup.ExitCode)" }
+          foreach ($file in @('Ibrahim Baig Office.exe','Write.exe','Sheets.exe','Slides.exe','Engine\DesktopEditors.exe','Engine\fonts\Nastaliq\NotoNastaliqUrdu-Regular.ttf','Templates\Project brief.docx')) {
+            if ((Get-FileHash -LiteralPath (Join-Path $dir $file)).Hash -ne (Get-FileHash -LiteralPath (Join-Path 'Suite' $file)).Hash) {
+              throw "Unexpected installed file $file"
+            }
+          }
+          $remove = Start-Process -FilePath (Join-Path $dir 'unins000.exe') -ArgumentList $options -WindowStyle Hidden -PassThru -Wait
+          if ($remove.ExitCode -or (Test-Path -LiteralPath (Join-Path $dir 'Engine\DesktopEditors.exe'))) {
+            throw 'Uninstall verification failed'
+          }
+
+      - name: Publish the Windows installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" --verify-tag --title "Ibrahim Baig Office $env:GITHUB_REF_NAME" --notes-file installer/release-notes.md dist/Ibrahim-Baig-Office-Setup-x64.exe dist/Ibrahim-Baig-Office-Setup-x64.exe.sha256
+          if ($LASTEXITCODE) { throw 'GitHub release creation failed' }

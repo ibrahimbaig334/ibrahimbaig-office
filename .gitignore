@@ -1,0 +1,12 @@
+/.build/
+/node_modules/
+/Suite/Engine/
+/Suite/*.exe
+/dist/
+/*.zip
+/.vs/
+*.user
+*.log
+~$*
+.env
+.env.*
