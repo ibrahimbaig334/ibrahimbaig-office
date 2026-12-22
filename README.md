@@ -33,29 +33,16 @@ For offline setup, download [DesktopEditors_x64.zip](https://github.com/ONLYOFFI
 
 ## Choose an app
 
-| Start menu entry | New file | Home shortcut | Included templates |
-| --- | --- | --- | --- |
-| Ibrahim Baig Write | DOCX document | Ctrl+1 | Project brief, Meeting notes |
-| Ibrahim Baig Sheets | XLSX workbook | Ctrl+2 | Monthly budget, Project tracker |
-| Ibrahim Baig Slides | PPTX presentation | Ctrl+3 | Project pitch, Quarterly review |
+| Start menu entry    | New file          | Home shortcut | Included templates              |
+| ------------------- | ----------------- | ------------- | ------------------------------- |
+| Ibrahim Baig Write  | DOCX document     | Ctrl+1        | Project brief, Meeting notes    |
+| Ibrahim Baig Sheets | XLSX workbook     | Ctrl+2        | Monthly budget, Project tracker |
+| Ibrahim Baig Slides | PPTX presentation | Ctrl+3        | Project pitch, Quarterly review |
 
 - Drag files onto Home or press **Ctrl+O** to browse. Use **Ctrl+F** to search and pin frequently used files.
 - Open the three-dot menu beside a recent file for read-only access to DOCX, XLSX or PPTX. For DOCX, you can also open with Track Changes enabled.
 - Choose a template to save an editable copy. The budget workbook includes formulas, and the project tracker includes filters and status lists.
 - Use **Check file fonts** to compare named fonts in a file against the fonts available to the suite. The check includes styles and theme defaults, which may reference unused fonts. It skips embedded fonts and language-specific theme mappings.
-
-## Write in Urdu
-
-Open **Font defaults**, select the app, then choose **Use Urdu**. Type in the preview to check the script and size. **Save and create** starts a right-to-left file. **Save defaults** applies the style to future blank files made through the launcher. Existing documents and templates keep their formatting.
-
-The launcher prefers Microsoft's [Urdu Typesetting](https://learn.microsoft.com/en-us/typography/font-list/urdu-typesetting) when installed. It also includes Noto Nastaliq Urdu Regular and Bold. Microsoft provides Urdu Typesetting through [Arabic Script Supplemental Fonts](https://learn.microsoft.com/en-us/windows/deployment/windows-missing-fonts). To type Urdu, choose your Urdu keyboard in Windows.
-
-<details>
-<summary>Preview the Urdu font settings</summary>
-
-![Right-to-left Urdu preview and font controls for a new document](docs/urdu.png)
-
-</details>
 
 ## Compatibility and local data
 
@@ -74,12 +61,12 @@ Set-Location ibrahimbaig-office
 & '.\Suite\Ibrahim Baig Office.exe'
 ```
 
-| Command | Result |
-| --- | --- |
-| `.\build.ps1` | Compiles the WPF launcher and three app shortcuts into `Suite\`. |
-| `.\build.ps1 -Test` | Checks package generation, font references, right-to-left layouts, settings and navigation. Writes temporary files under `.build\tests\`. |
-| `.\build.ps1 -Installer` | Builds the setup executable and SHA-256 file in `dist\` using a verified portable copy of [Inno Setup](https://github.com/jrsoftware/issrc). |
-| `.\build.ps1 -GenerateTemplates` | Regenerates the six templates with Node.js and npm. This is optional. |
+| Command                          | Result                                                                                                                                       |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.\build.ps1`                    | Compiles the WPF launcher and three app shortcuts into `Suite\`.                                                                             |
+| `.\build.ps1 -Test`              | Checks package generation, font references, right-to-left layouts, settings and navigation. Writes temporary files under `.build\tests\`.    |
+| `.\build.ps1 -Installer`         | Builds the setup executable and SHA-256 file in `dist\` using a verified portable copy of [Inno Setup](https://github.com/jrsoftware/issrc). |
+| `.\build.ps1 -GenerateTemplates` | Regenerates the six templates with Node.js and npm. This is optional.                                                                        |
 
 The [release workflow](.github/workflows/release.yml) builds and tests a matching version tag, verifies installation and removal on a clean Windows runner, and publishes the installer and checksum.
 
